@@ -1,0 +1,737 @@
+
+/* =====================================================
+   EDUFUND - GLOBAL DESIGN SYSTEM
+   Laravel | Bootstrap 5
+===================================================== */
+
+/* 1. VARIABLES */
+:root {
+    --primary: #7041A6;
+    --primary-dark: #512B80;
+    --primary-light: #B99AD9;
+    --lavender: #F3EDF9;
+    --background: #FAF9FC;
+    --white: #FFFFFF;
+    --text: #292235;
+    --muted: #81798D;
+    --border: #EDE7F3;
+    --success: #198754;
+    --shadow: 0 10px 35px rgba(81, 43, 128, 0.08);
+    --radius: 16px;
+}
+
+/* 2. GLOBAL */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    margin: 0;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+img {
+    max-width: 100%;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+.container {
+    width: 100%;
+}
+
+/* 3. BUTTONS */
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 11px 22px;
+    transition: all 0.25s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-light {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+/* 4. NAVBAR */
+.navbar {
+    background: var(--white);
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+    color: var(--primary-dark) !important;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.navbar-brand span {
+    color: var(--primary);
+}
+
+.navbar .nav-link {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 15px;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--primary);
+}
+
+.navbar-toggler {
+    border-color: var(--border);
+}
+
+/* 5. HERO SECTION */
+.hero,
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0;
+    background: linear-gradient(135deg, #FAF9FC 0%, #F2EAF9 100%);
+}
+
+.hero h1,
+.hero-section h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: var(--text);
+    margin-bottom: 22px;
+}
+
+.hero h1 span,
+.hero-section h1 span {
+    color: var(--primary);
+}
+
+.hero p,
+.hero-section p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.hero .btn,
+.hero-section .btn {
+    margin-top: 15px;
+    margin-right: 8px;
+}
+
+/* 6. GENERAL SECTIONS */
+.section,
+.projects-section,
+.how-it-works {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+}
+
+.section-heading {
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-weight: 800;
+    font-size: 32px;
+}
+
+/* 7. PROJECT CARDS */
+.project-card,
+.card-project {
+    height: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(41, 34, 53, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover,
+.card-project:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.project-card img,
+.card-project img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.project-card .card-body,
+.card-project .card-body {
+    padding: 22px;
+}
+
+.project-card h3,
+.project-card h5,
+.card-project h3,
+.card-project h5 {
+    color: var(--text);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.project-card p,
+.card-project p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.project-category {
+    display: inline-block;
+    background: var(--lavender);
+    color: var(--primary-dark);
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* 8. FUNDING PROGRESS */
+.progress {
+    height: 9px;
+    background: #EEE9F3;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    border-radius: 30px;
+}
+
+.project-progress {
+    margin: 18px 0;
+}
+
+.project-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.project-stats strong {
+    color: var(--text);
+}
+
+.project-stats span {
+    color: var(--muted);
+}
+
+/* 9. HOW IT WORKS */
+.step-card,
+.feature-card {
+    height: 100%;
+    padding: 30px 24px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    border-radius: var(--radius);
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.step-card:hover,
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.step-icon,
+.feature-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: var(--lavender);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    margin: 0 auto 20px;
+}
+
+.step-card h3,
+.feature-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.step-card p,
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 10. CALL TO ACTION */
+.cta-section,
+.cta {
+    padding: 70px 25px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    border-radius: 22px;
+    color: var(--white);
+    text-align: center;
+    margin: 50px auto;
+}
+
+.cta-section h2,
+.cta h2 {
+    color: var(--white);
+    font-size: 35px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.cta-section p,
+.cta p {
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 25px;
+}
+
+/* 11. FOOTER */
+footer,
+.site-footer {
+    background: #241A32;
+    color: rgba(255,255,255,0.75);
+    padding: 55px 0 25px;
+}
+
+footer h5,
+.site-footer h5 {
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+footer a,
+.site-footer a {
+    display: inline-block;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 10px;
+}
+
+footer a:hover,
+.site-footer a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 20px;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+/* 12. FORMS */
+.form-control,
+.form-select {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(112,65,166,0.10);
+}
+
+.form-label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* 13. ALERTS */
+.alert {
+    border-radius: 12px;
+    border: none;
+    padding: 14px 18px;
+}
+
+/* 14. AUTHENTICATION PAGES */
+.auth-page {
+    min-height: 100vh;
+    background: var(--background);
+    display: flex;
+    align-items: stretch;
+    padding: 30px;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 1250px;
+    min-height: 720px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: var(--white);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 55px rgba(81, 43, 128, 0.10);
+}
+
+.auth-side {
+    background: linear-gradient(145deg, #512B80, #7041A6 65%, #8D62B8);
+    color: var(--white);
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-side::before,
+.auth-side::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-side::before {
+    width: 350px;
+    height: 350px;
+    right: -150px;
+    top: 100px;
+}
+
+.auth-side::after {
+    width: 250px;
+    height: 250px;
+    left: -130px;
+    bottom: 30px;
+}
+
+.auth-brand {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-brand span {
+    color: #D9C5F1;
+}
+
+.auth-side-content {
+    position: relative;
+    z-index: 1;
+    max-width: 430px;
+}
+
+.auth-side-content h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.auth-side-content p {
+    color: rgba(255,255,255,0.82);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.auth-feature {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--white);
+    font-size: 14px;
+}
+
+.auth-feature-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.auth-side-footer {
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-form-side {
+    padding: 45px 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 460px;
+    margin: auto;
+}
+
+.auth-form-title {
+    font-size: 31px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.auth-form-subtitle {
+    color: #88818F;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.auth-form-side .form-label {
+    color: #393044;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.auth-form-side .form-control,
+.auth-form-side .form-select {
+    min-height: 49px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 15px;
+    font-size: 14px;
+    background-color: var(--white);
+}
+
+.auth-form-side .form-control:focus,
+.auth-form-side .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(112,65,166,0.10);
+}
+
+.auth-role-option {
+    display: block;
+    cursor: pointer;
+    height: 100%;
+}
+
+.auth-role-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.auth-role-card {
+    height: 100%;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 15px;
+    transition: 0.2s ease;
+}
+
+.auth-role-option input:checked + .auth-role-card {
+    border: 2px solid var(--primary);
+    background: #FAF7FE;
+    box-shadow: 0 4px 15px rgba(112,65,166,0.08);
+}
+
+.auth-role-card strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.auth-role-card small {
+    color: #88818F;
+    font-size: 12px;
+}
+
+.auth-role-icon {
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+.auth-submit {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 11px;
+    min-height: 50px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.auth-submit:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+.auth-login-link {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-login-link:hover {
+    color: var(--primary-dark);
+}
+
+/* 15. RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    .auth-page {
+        padding: 15px;
+    }
+
+    .auth-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-side {
+        min-height: 300px;
+        padding: 35px;
+    }
+
+    .auth-side-content h2 {
+        font-size: 30px;
+    }
+
+    .auth-side-footer {
+        margin-top: 30px;
+    }
+
+    .auth-form-side {
+        padding: 40px 25px;
+    }
+
+    .hero,
+    .hero-section {
+        padding: 70px 0;
+    }
+
+    .section,
+    .projects-section,
+    .how-it-works {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .auth-page {
+        padding: 0;
+    }
+
+    .auth-wrapper {
+        border-radius: 0;
+    }
+
+    .auth-side {
+        min-height: 260px;
+        padding: 25px;
+    }
+
+    .auth-form-side {
+        padding: 35px 20px;
+    }
+
+    .auth-form-title {
+        font-size: 26px;
+    }
+
+    .hero h1,
+    .hero-section h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .cta-section h2,
+    .cta h2 {
+        font-size: 27px;
+    }
+
+    .project-card img,
+    .card-project img {
+        height: 180px;
+    }
+}
