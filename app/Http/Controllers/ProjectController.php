@@ -11,7 +11,10 @@ class ProjectController extends Controller
     // ENTREPRENEUR : afficher ses projets
     public function index()
     {
-        abort_unless(Auth::check() && Auth::user()->role === 'entrepreneur', 403);
+        abort_unless(
+            Auth::check() && Auth::user()->role === 'entrepreneur',
+            403
+        );
 
         $projects = Project::where('user_id', Auth::id())
             ->latest()
@@ -20,10 +23,13 @@ class ProjectController extends Controller
         return view('projects.index', compact('projects'));
     }
 
-    // INVESTISSEUR : explorer les projets approuvés
+    // INVESTISSEUR : explorer les projets publiés
     public function explore(Request $request)
     {
-        abort_unless(Auth::check() && Auth::user()->role === 'investisseur', 403);
+        abort_unless(
+            Auth::check() && Auth::user()->role === 'investisseur',
+            403
+        );
 
         $query = Project::with('user')
             ->where('status', 'approuve');
@@ -46,14 +52,18 @@ class ProjectController extends Controller
             ->orderBy('category')
             ->pluck('category');
 
-        return view('projects.explore', compact('projects', 'categories'));
+        return view('projects.explore', compact(
+            'projects',
+            'categories'
+        ));
     }
 
-    // AFFICHER LES DETAILS D'UN PROJET
+    // AFFICHER LES DÉTAILS D'UN PROJET
     public function show(Project $project)
     {
         abort_unless(
-            Auth::check() && in_array(Auth::user()->role, ['investisseur', 'admin']),
+            Auth::check()
+            && in_array(Auth::user()->role, ['investisseur', 'admin']),
             403
         );
 
@@ -67,16 +77,23 @@ class ProjectController extends Controller
     }
 
     // ENTREPRENEUR : formulaire de création
-    // Vérification du rôle temporairement désactivée pour le test
     public function create()
     {
+        abort_unless(
+            Auth::check() && Auth::user()->role === 'entrepreneur',
+            403
+        );
+
         return view('projects.create');
     }
 
     // ENTREPRENEUR : enregistrer un projet
     public function store(Request $request)
     {
-        abort_unless(Auth::check() && Auth::user()->role === 'entrepreneur', 403);
+        abort_unless(
+            Auth::check() && Auth::user()->role === 'entrepreneur',
+            403
+        );
 
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
@@ -92,11 +109,12 @@ class ProjectController extends Controller
             'description' => $validated['description'],
             'funding_goal' => $validated['funding_goal'],
             'amount_raised' => 0,
-            'status' => 'en_attente',
+            'status' => 'approuve',
         ]);
 
-        return redirect()->route('projects.index')
-            ->with('success', 'Votre projet a été soumis pour validation.');
+        return redirect()
+            ->route('projects.index')
+            ->with('success', 'Votre projet a été publié avec succès !');
     }
 
     // ENTREPRENEUR : modifier un projet
@@ -119,12 +137,11 @@ class ProjectController extends Controller
             'funding_goal' => ['required', 'numeric', 'min:1'],
         ]);
 
-        $validated['status'] = 'en_attente';
-
         $project->update($validated);
 
-        return redirect()->route('projects.index')
-            ->with('success', 'Projet modifié. Il est de nouveau en attente de validation.');
+        return redirect()
+            ->route('projects.index')
+            ->with('success', 'Votre projet a été modifié avec succès !');
     }
 
     // ENTREPRENEUR : supprimer un projet
@@ -134,7 +151,8 @@ class ProjectController extends Controller
 
         $project->delete();
 
-        return redirect()->route('projects.index')
+        return redirect()
+            ->route('projects.index')
             ->with('success', 'Votre projet a été supprimé.');
     }
 
@@ -147,48 +165,20 @@ class ProjectController extends Controller
             ->latest()
             ->paginate(10);
 
-        $pendingCount = Project::where('status', 'en_attente')->count();
-        $approvedCount = Project::where('status', 'approuve')->count();
-        $rejectedCount = Project::where('status', 'refuse')->count();
+        $totalCount = Project::count();
+
+        $pendingCount = Project::where('status', 'en_attente')
+            ->count();
+
+        $approvedCount = Project::where('status', 'approuve')
+            ->count();
 
         return view('admin.projects.index', compact(
             'projects',
+            'totalCount',
             'pendingCount',
-            'approvedCount',
-            'rejectedCount'
+            'approvedCount'
         ));
-    }
-
-    // ADMIN : approuver un projet
-    public function approve(Project $project)
-    {
-        $this->authorizeAdmin();
-
-        if ($project->status !== 'en_attente') {
-            return back()->with('error', 'Ce projet a déjà été traité.');
-        }
-
-        $project->update([
-            'status' => 'approuve',
-        ]);
-
-        return back()->with('success', 'Projet approuvé avec succès !');
-    }
-
-    // ADMIN : refuser un projet
-    public function reject(Project $project)
-    {
-        $this->authorizeAdmin();
-
-        if ($project->status !== 'en_attente') {
-            return back()->with('error', 'Ce projet a déjà été traité.');
-        }
-
-        $project->update([
-            'status' => 'refuse',
-        ]);
-
-        return back()->with('success', 'Projet refusé.');
     }
 
     // Vérifier que le projet appartient à l'entrepreneur connecté
@@ -197,7 +187,7 @@ class ProjectController extends Controller
         abort_unless(
             Auth::check()
             && Auth::user()->role === 'entrepreneur'
-            && $project->user_id === Auth::id(),
+            && (int) $project->user_id === (int) Auth::id(),
             403,
             'Vous ne pouvez pas modifier ce projet.'
         );
@@ -209,7 +199,7 @@ class ProjectController extends Controller
         abort_unless(
             Auth::check() && Auth::user()->role === 'admin',
             403,
-            'Accès réservé à l administrateur.'
+            "Accès réservé à l'administrateur."
         );
     }
 }

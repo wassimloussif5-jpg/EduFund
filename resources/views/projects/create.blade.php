@@ -1,281 +1,186 @@
 
 @extends('layouts.app')
 
-@section('title', 'Nouveau projet - EduFund')
-
 @section('content')
 
-<style>
-    .create-page {
-        min-height: 100vh;
-        background: #FAF9FC;
-        padding: 40px 20px;
-    }
+<div class="container py-5">
 
-    .create-container {
-        max-width: 850px;
-        margin: auto;
-    }
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
 
-    .create-header {
-        margin-bottom: 25px;
-    }
+            <div class="card border-0 shadow-lg rounded-4">
 
-    .create-header h1 {
-        color: #292235;
-        font-size: 28px;
-        font-weight: 800;
-    }
+                <div class="card-header text-white text-center py-4"
+                     style="background: linear-gradient(135deg, #7541a5, #a678c5); border-radius: 16px 16px 0 0;">
 
-    .create-header p {
-        color: #81788D;
-    }
+                    <h2 class="fw-bold mb-2">Créer un nouveau projet</h2>
 
-    .create-card {
-        background: white;
-        border: 1px solid #EDE7F3;
-        border-radius: 17px;
-        padding: 30px;
-        box-shadow: 0 5px 20px rgba(40, 20, 65, .04);
-    }
+                    <p class="mb-0">
+                        Présentez votre idée et donnez-lui vie avec EduFund.
+                    </p>
 
-    .form-label {
-        color: #292235;
-        font-weight: 650;
-        font-size: 14px;
-        margin-bottom: 9px;
-    }
-
-    .form-control,
-    .form-select {
-        border: 1px solid #E3DCEB;
-        border-radius: 10px;
-        padding: 12px 14px;
-        font-size: 14px;
-    }
-
-    .form-control:focus,
-    .form-select:focus {
-        border-color: #7041A6;
-        box-shadow: 0 0 0 3px rgba(112, 65, 166, .12);
-    }
-
-    .form-text {
-        color: #81788D;
-        font-size: 12px;
-    }
-
-    .submit-btn {
-        background: #7041A6;
-        color: white;
-        border: none;
-        border-radius: 10px;
-        padding: 13px 22px;
-        font-weight: 650;
-        cursor: pointer;
-    }
-
-    .submit-btn:hover {
-        background: #512B80;
-        color: white;
-    }
-
-    .back-btn {
-        color: #7041A6;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 14px;
-    }
-
-    @media (max-width: 600px) {
-        .create-page {
-            padding: 25px 12px;
-        }
-
-        .create-card {
-            padding: 20px;
-        }
-    }
-</style>
-
-<div class="create-page">
-    <div class="create-container">
-
-        <div class="create-header">
-            <a href="{{ route('projects.index') }}" class="back-btn">
-                ← Retour à mes projets
-            </a>
-
-            <h1 class="mt-4">Créer un nouveau projet</h1>
-
-            <p>
-                Présentez votre idée et définissez votre objectif de financement.
-            </p>
-        </div>
-
-        <div class="create-card">
-
-            <div class="mb-4">
-                <h5 class="fw-bold" style="color:#512B80;">
-                    Informations du projet
-                </h5>
-
-                <p class="text-secondary small">
-                    Remplissez les informations ci-dessous pour soumettre votre projet.
-                </p>
-            </div>
-
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    <strong>Veuillez corriger les erreurs suivantes :</strong>
-
-                    <ul class="mb-0 mt-2">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            <form action="{{ route('projects.store') }}" method="POST">
-                @csrf
-
-                {{-- NOM DU PROJET --}}
-                <div class="mb-4">
-                    <label for="title" class="form-label">
-                        Nom du projet *
-                    </label>
-
-                    <input
-                        type="text"
-                        id="title"
-                        name="title"
-                        class="form-control"
-                        placeholder="Ex : Application de gestion intelligente"
-                        value="{{ old('title') }}"
-                        maxlength="255"
-                        required
-                    >
                 </div>
 
-                {{-- CATÉGORIE --}}
-                <div class="mb-4">
-                    <label for="category" class="form-label">
-                        Catégorie *
-                    </label>
+                <div class="card-body p-4 p-md-5">
 
-                    <select
-                        id="category"
-                        name="category"
-                        class="form-select"
-                        required
-                    >
-                        <option value="">Choisir une catégorie</option>
+                    {{-- Message de publication immédiate --}}
+                    <div class="alert alert-success rounded-3 mb-4">
+                        <strong>Publication immédiate !</strong>
+                        Votre projet sera publié automatiquement après son enregistrement.
+                        Les investisseurs pourront le découvrir directement.
+                    </div>
 
-                        @php
-                            $categories = [
-                                'Technologie',
-                                'Santé',
-                                'Éducation',
-                                'Agriculture',
-                                'Environnement',
-                                'Commerce',
-                                'Finance',
-                                'Industrie',
-                                'Services',
-                                'Innovation sociale'
-                            ];
-                        @endphp
+                    {{-- Messages d'erreur --}}
+                    @if ($errors->any())
+                        <div class="alert alert-danger rounded-3">
+                            <strong>Veuillez corriger les erreurs suivantes :</strong>
+                            <ul class="mb-0 mt-2">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
 
-                        @foreach ($categories as $category)
-                            <option
-                                value="{{ $category }}"
-                                {{ old('category') == $category ? 'selected' : '' }}
+                    {{-- Formulaire --}}
+                    <form action="{{ route('projects.store') }}" method="POST">
+                        @csrf
+
+                        {{-- Titre --}}
+                        <div class="mb-4">
+                            <label for="title" class="form-label fw-semibold">
+                                Titre du projet
+                            </label>
+
+                            <input
+                                type="text"
+                                name="title"
+                                id="title"
+                                class="form-control form-control-lg"
+                                placeholder="Exemple : Application intelligente"
+                                value="{{ old('title') }}"
+                                required
                             >
-                                {{ $category }}
-                            </option>
-                        @endforeach
 
-                    </select>
+                            @error('title')
+                                <small class="text-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        {{-- Catégorie --}}
+                        <div class="mb-4">
+                            <label for="category" class="form-label fw-semibold">
+                                Catégorie du projet
+                            </label>
+
+                            <select
+                                name="category"
+                                id="category"
+                                class="form-select form-select-lg"
+                                required
+                            >
+                                <option value="">Choisir une catégorie</option>
+
+                                @foreach ([
+                                    'Technologie',
+                                    'Santé',
+                                    'Éducation',
+                                    'Agriculture',
+                                    'Environnement',
+                                    'Commerce',
+                                    'Finance',
+                                    'Industrie',
+                                    'Services',
+                                    'Innovation sociale',
+                                    'Art et culture',
+                                    'Autre'
+                                ] as $category)
+
+                                    <option value="{{ $category }}"
+                                        {{ old('category') == $category ? 'selected' : '' }}>
+                                        {{ $category }}
+                                    </option>
+
+                                @endforeach
+                            </select>
+
+                            @error('category')
+                                <small class="text-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        {{-- Description --}}
+                        <div class="mb-4">
+                            <label for="description" class="form-label fw-semibold">
+                                Description du projet
+                            </label>
+
+                            <textarea
+                                name="description"
+                                id="description"
+                                class="form-control"
+                                rows="6"
+                                placeholder="Décrivez votre idée, ses objectifs et son impact..."
+                                required
+                            >{{ old('description') }}</textarea>
+
+                            @error('description')
+                                <small class="text-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        {{-- Objectif de financement --}}
+                        <div class="mb-4">
+                            <label for="funding_goal" class="form-label fw-semibold">
+                                Objectif de financement (DT)
+                            </label>
+
+                            <input
+                                type="number"
+                                name="funding_goal"
+                                id="funding_goal"
+                                class="form-control form-control-lg"
+                                placeholder="Exemple : 5000"
+                                min="1"
+                                step="0.01"
+                                value="{{ old('funding_goal') }}"
+                                required
+                            >
+
+                            @error('funding_goal')
+                                <small class="text-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        {{-- Boutons --}}
+                        <div class="d-flex flex-column flex-md-row gap-3 mt-5">
+
+                            <button
+                                type="submit"
+                                class="btn btn-lg text-white flex-grow-1"
+                                style="background-color: #7541a5;"
+                            >
+                                <i class="fas fa-rocket me-2"></i>
+                                Publier mon projet
+                            </button>
+
+                            <a
+                                href="{{ route('projects.index') }}"
+                                class="btn btn-outline-secondary btn-lg"
+                            >
+                                Annuler
+                            </a>
+
+                        </div>
+
+                    </form>
+
                 </div>
-
-                {{-- DESCRIPTION --}}
-                <div class="mb-4">
-                    <label for="description" class="form-label">
-                        Description du projet *
-                    </label>
-
-                    <textarea
-                        id="description"
-                        name="description"
-                        class="form-control"
-                        rows="6"
-                        minlength="20"
-                        placeholder="Expliquez votre idée, le problème que vous souhaitez résoudre et votre solution..."
-                        required
-                    >{{ old('description') }}</textarea>
-
-                    <div class="form-text">
-                        Minimum 20 caractères. Soyez précis pour convaincre les investisseurs.
-                    </div>
-                </div>
-
-                {{-- OBJECTIF DE FINANCEMENT --}}
-                <div class="mb-4">
-                    <label for="funding_goal" class="form-label">
-                        Objectif de financement (DT) *
-                    </label>
-
-                    <div class="input-group">
-                        <input
-                            type="number"
-                            id="funding_goal"
-                            name="funding_goal"
-                            class="form-control"
-                            placeholder="Ex : 15000"
-                            value="{{ old('funding_goal') }}"
-                            min="1"
-                            step="0.01"
-                            required
-                        >
-
-                        <span class="input-group-text">DT</span>
-                    </div>
-
-                    <div class="form-text">
-                        Indiquez le montant nécessaire pour réaliser votre projet.
-                    </div>
-                </div>
-
-                {{-- INFORMATION --}}
-                <div
-                    class="alert mb-4"
-                    style="background:#F5EFFB;color:#512B80;border:1px solid #E8DDF3;"
-                >
-                    <strong>À savoir :</strong>
-                    Votre projet sera soumis à validation avant son approbation sur EduFund.
-                </div>
-
-                {{-- BOUTONS --}}
-                <div class="d-flex flex-wrap justify-content-between gap-3">
-
-                    <a
-                        href="{{ route('projects.index') }}"
-                        class="btn btn-light border px-4 py-2"
-                    >
-                        Annuler
-                    </a>
-
-                    <button type="submit" class="submit-btn">
-                        Publier mon projet →
-                    </button>
-
-                </div>
-
-            </form>
+            </div>
 
         </div>
     </div>
+
 </div>
 
 @endsection

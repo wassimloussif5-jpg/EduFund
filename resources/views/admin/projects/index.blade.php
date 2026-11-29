@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Gestion des projets - EduFund')
@@ -86,6 +85,7 @@
         color: #81788D;
         font-size: 13px;
         margin-bottom: 12px;
+        line-height: 1.8;
     }
 
     .project-description {
@@ -118,40 +118,6 @@
         color: #B83B3B;
     }
 
-    .project-actions {
-        display: flex;
-        gap: 10px;
-        margin-top: 18px;
-        flex-wrap: wrap;
-    }
-
-    .btn-approve,
-    .btn-reject {
-        border: none;
-        border-radius: 8px;
-        padding: 10px 16px;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .btn-approve {
-        background: #7041A6;
-        color: white;
-    }
-
-    .btn-reject {
-        background: #FFF0F0;
-        color: #C34848;
-    }
-
-    .btn-approve:hover {
-        background: #593287;
-    }
-
-    .btn-reject:hover {
-        background: #FCE0E0;
-    }
-
     .empty {
         background: white;
         border-radius: 15px;
@@ -176,6 +142,16 @@
         margin-bottom: 18px;
     }
 
+    .btn-logout {
+        border: 1px solid #F2DADA;
+        background: #FFF0F0;
+        color: #C34848;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
     @media(max-width: 700px) {
         .stats {
             grid-template-columns: 1fr;
@@ -194,13 +170,13 @@
         <div class="admin-header">
             <div>
                 <h1>Administration EduFund</h1>
-                <p>Gérez et validez les projets soumis par les entrepreneurs.</p>
+                <p>Consultez les projets publiés par les entrepreneurs.</p>
             </div>
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
 
-                <button type="submit" class="btn-reject">
+                <button type="submit" class="btn-logout">
                     ↪ Déconnexion
                 </button>
             </form>
@@ -223,18 +199,18 @@
         <div class="stats">
 
             <div class="stat-card">
-                <p>Projets en attente</p>
-                <h2>{{ $pendingCount }}</h2>
+                <p>Total des projets</p>
+                <h2>{{ $totalCount }}</h2>
             </div>
 
             <div class="stat-card">
-                <p>Projets approuvés</p>
+                <p>Projets publiés</p>
                 <h2>{{ $approvedCount }}</h2>
             </div>
 
             <div class="stat-card">
-                <p>Projets refusés</p>
-                <h2>{{ $rejectedCount }}</h2>
+                <p>Projets en attente</p>
+                <h2>{{ $pendingCount }}</h2>
             </div>
 
         </div>
@@ -264,23 +240,32 @@
 
                             Catégorie :
                             {{ $project->category }}
+                            <br>
+
+                            Date de création :
+                            {{ $project->created_at?->format('d/m/Y') ?? 'Non disponible' }}
                         </div>
                     </div>
 
                     <div>
-                        @if($project->status === 'en_attente')
-                            <span class="status pending">
-                                En attente
+                        @if($project->status === 'approuve')
+                            <span class="status approved">
+                                ✓ Publié
                             </span>
 
-                        @elseif($project->status === 'approuve')
-                            <span class="status approved">
-                                Approuvé
+                        @elseif($project->status === 'en_attente')
+                            <span class="status pending">
+                                En attente
                             </span>
 
                         @elseif($project->status === 'refuse')
                             <span class="status rejected">
                                 Refusé
+                            </span>
+
+                        @else
+                            <span class="status pending">
+                                {{ $project->status }}
                             </span>
                         @endif
                     </div>
@@ -301,40 +286,29 @@
                     {{ number_format((float) $project->amount_raised, 2, ',', ' ') }} DT
                 </p>
 
-                {{-- ACTIONS ADMIN --}}
-                @if($project->status === 'en_attente')
-
-                    <div class="project-actions">
-
-                        {{-- APPROUVER --}}
-                        <form method="POST"
-                              action="{{ route('admin.projects.approve', $project->id) }}">
-
-                            @csrf
-                            @method('PATCH')
-
-                            <button type="submit" class="btn-approve">
-                                ✓ Approuver
-                            </button>
-
-                        </form>
-
-                        {{-- REFUSER --}}
-                        <form method="POST"
-                              action="{{ route('admin.projects.reject', $project->id) }}"
-                              onsubmit="return confirm('Voulez-vous vraiment refuser ce projet ?');">
-
-                            @csrf
-                            @method('PATCH')
-
-                            <button type="submit" class="btn-reject">
-                                ✕ Refuser
-                            </button>
-
-                        </form>
-
+                {{-- INFORMATION : PUBLICATION AUTOMATIQUE --}}
+                @if($project->status === 'approuve')
+                    <div style="
+                        background:#F1EAF8;
+                        color:#7041A6;
+                        padding:12px 15px;
+                        border-radius:9px;
+                        margin-top:15px;
+                        font-size:13px;
+                    ">
+                        ✓ Ce projet est publié et visible par les investisseurs.
                     </div>
-
+                @elseif($project->status === 'en_attente')
+                    <div style="
+                        background:#FFF3D9;
+                        color:#A66B00;
+                        padding:12px 15px;
+                        border-radius:9px;
+                        margin-top:15px;
+                        font-size:13px;
+                    ">
+                        Ce projet est encore en attente. Vérifiez son statut dans le contrôleur.
+                    </div>
                 @endif
 
             </div>
@@ -345,7 +319,7 @@
                 <h3>Aucun projet pour le moment</h3>
 
                 <p>
-                    Les projets soumis par les entrepreneurs
+                    Les projets créés par les entrepreneurs
                     apparaîtront ici.
                 </p>
             </div>
