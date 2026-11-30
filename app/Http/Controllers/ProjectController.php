@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -23,7 +24,7 @@ class ProjectController extends Controller
         return view('projects.index', compact('projects'));
     }
 
-    // INVESTISSEUR : explorer les projets publiés
+    // INVESTISSEUR : explorer les projets approuves
     public function explore(Request $request)
     {
         abort_unless(
@@ -35,7 +36,11 @@ class ProjectController extends Controller
             ->where('status', 'approuve');
 
         if ($request->filled('search')) {
-            $query->where('title', 'like', '%' . $request->search . '%');
+            $query->where(
+                'title',
+                'like',
+                '%' . $request->search . '%'
+            );
         }
 
         if ($request->filled('category')) {
@@ -61,14 +66,27 @@ class ProjectController extends Controller
     // AFFICHER LES DETAILS D'UN PROJET
     public function show(Project $project)
     {
-        abort_unless(
-            Auth::check()
-            && in_array(Auth::user()->role, ['investisseur', 'admin']),
-            403
-        );
+        abort_unless(Auth::check(), 403);
 
-        if ($project->status !== 'approuve') {
-            abort(404);
+        $user = Auth::user();
+
+        // Entrepreneur : consulter uniquement ses propres projets
+        if ($user->role === 'entrepreneur') {
+            abort_unless(
+                (int) $project->user_id === (int) $user->id,
+                403,
+                'Vous ne pouvez pas consulter ce projet.'
+            );
+        }
+
+        // Investisseur : consulter uniquement les projets approuves
+        elseif ($user->role === 'investisseur') {
+            abort_unless($project->status === 'approuve', 404);
+        }
+
+        // Administrateur : consulter tous les projets
+        elseif ($user->role !== 'admin') {
+            abort(403);
         }
 
         $project->load('user');
@@ -76,7 +94,7 @@ class ProjectController extends Controller
         return view('projects.show', compact('project'));
     }
 
-    // ENTREPRENEUR : formulaire de création
+    // ENTREPRENEUR : formulaire de creation
     public function create()
     {
         abort_unless(
@@ -87,7 +105,7 @@ class ProjectController extends Controller
         return view('projects.create');
     }
 
-    // ENTREPRENEUR : publier directement un projet
+    // ENTREPRENEUR : creer un projet
     public function store(Request $request)
     {
         abort_unless(
@@ -114,7 +132,7 @@ class ProjectController extends Controller
 
         return redirect()
             ->route('projects.index')
-            ->with('success', 'Votre projet a été publié avec succès !');
+            ->with('success', 'Votre projet a ete publie avec succes !');
     }
 
     // ENTREPRENEUR : modifier un projet
@@ -125,7 +143,7 @@ class ProjectController extends Controller
         return view('projects.edit', compact('project'));
     }
 
-    // ENTREPRENEUR : mettre à jour un projet
+    // ENTREPRENEUR : mettre a jour un projet
     public function update(Request $request, Project $project)
     {
         $this->authorizeProject($project);
@@ -141,7 +159,7 @@ class ProjectController extends Controller
 
         return redirect()
             ->route('projects.index')
-            ->with('success', 'Votre projet a été modifié avec succès !');
+            ->with('success', 'Votre projet a ete modifie avec succes !');
     }
 
     // ENTREPRENEUR : supprimer un projet
@@ -153,49 +171,46 @@ class ProjectController extends Controller
 
         return redirect()
             ->route('projects.index')
-            ->with('success', 'Votre projet a été supprimé.');
+            ->with('success', 'Votre projet a ete supprime.');
     }
 
     // ADMIN : afficher tous les projets
-   
-public function adminIndex()
-{
-    if (auth()->user()->role !== 'admin') {
-        abort(403);
+    public function adminIndex()
+    {
+        $this->authorizeAdmin();
+
+        $activeUsers = User::whereIn('role', [
+            'entrepreneur',
+            'investisseur'
+        ])
+            ->where('is_active', true)
+            ->count();
+
+        $inactiveUsers = User::whereIn('role', [
+            'entrepreneur',
+            'investisseur'
+        ])
+            ->where('is_active', false)
+            ->count();
+
+        $approvedCount = Project::where(
+            'status',
+            'approuve'
+        )->count();
+
+        $projects = Project::with('user')
+            ->latest()
+            ->paginate(10);
+
+        return view('admin.projects.index', compact(
+            'activeUsers',
+            'inactiveUsers',
+            'approvedCount',
+            'projects'
+        ));
     }
 
-    $activeUsers = \App\Models\User::whereIn('role', [
-        'entrepreneur',
-        'investisseur'
-    ])
-        ->where('is_active', true)
-        ->count();
-
-    $inactiveUsers = \App\Models\User::whereIn('role', [
-        'entrepreneur',
-        'investisseur'
-    ])
-        ->where('is_active', false)
-        ->count();
-
-    $approvedCount = \App\Models\Project::where(
-        'status',
-        'approuve'
-    )->count();
-
-    $projects = \App\Models\Project::with('user')
-        ->latest()
-        ->paginate(10);
-
-    return view('admin.projects.index', compact(
-        'activeUsers',
-        'inactiveUsers',
-        'approvedCount',
-        'projects'
-    ));
-}
-
-    // Vérifier que le projet appartient à l'entrepreneur connecté
+    // Verifier que le projet appartient a l'entrepreneur connecte
     private function authorizeProject(Project $project)
     {
         abort_unless(
@@ -207,13 +222,13 @@ public function adminIndex()
         );
     }
 
-    // Vérifier le rôle administrateur
+    // Verifier le role administrateur
     private function authorizeAdmin()
     {
         abort_unless(
             Auth::check() && Auth::user()->role === 'admin',
             403,
-            "Accès réservé à l'administrateur."
+            "Acces reserve a l'administrateur."
         );
     }
 }
