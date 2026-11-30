@@ -58,7 +58,7 @@ class ProjectController extends Controller
         ));
     }
 
-    // AFFICHER LES DÉTAILS D'UN PROJET
+    // AFFICHER LES DETAILS D'UN PROJET
     public function show(Project $project)
     {
         abort_unless(
@@ -87,7 +87,7 @@ class ProjectController extends Controller
         return view('projects.create');
     }
 
-    // ENTREPRENEUR : enregistrer un projet
+    // ENTREPRENEUR : publier directement un projet
     public function store(Request $request)
     {
         abort_unless(
@@ -157,29 +157,43 @@ class ProjectController extends Controller
     }
 
     // ADMIN : afficher tous les projets
-    public function adminIndex()
-    {
-        $this->authorizeAdmin();
-
-        $projects = Project::with('user')
-            ->latest()
-            ->paginate(10);
-
-        $totalCount = Project::count();
-
-        $pendingCount = Project::where('status', 'en_attente')
-            ->count();
-
-        $approvedCount = Project::where('status', 'approuve')
-            ->count();
-
-        return view('admin.projects.index', compact(
-            'projects',
-            'totalCount',
-            'pendingCount',
-            'approvedCount'
-        ));
+   
+public function adminIndex()
+{
+    if (auth()->user()->role !== 'admin') {
+        abort(403);
     }
+
+    $activeUsers = \App\Models\User::whereIn('role', [
+        'entrepreneur',
+        'investisseur'
+    ])
+        ->where('is_active', true)
+        ->count();
+
+    $inactiveUsers = \App\Models\User::whereIn('role', [
+        'entrepreneur',
+        'investisseur'
+    ])
+        ->where('is_active', false)
+        ->count();
+
+    $approvedCount = \App\Models\Project::where(
+        'status',
+        'approuve'
+    )->count();
+
+    $projects = \App\Models\Project::with('user')
+        ->latest()
+        ->paginate(10);
+
+    return view('admin.projects.index', compact(
+        'activeUsers',
+        'inactiveUsers',
+        'approvedCount',
+        'projects'
+    ));
+}
 
     // Vérifier que le projet appartient à l'entrepreneur connecté
     private function authorizeProject(Project $project)

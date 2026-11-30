@@ -13,38 +13,12 @@ class AdminUserController extends Controller
      */
     public function index(Request $request)
     {
-        $this->authorizeAdmin();
-
-        $query = User::whereIn('role', ['entrepreneur', 'investisseur']);
-
-        // Recherche par nom ou email
-        if ($request->filled('search')) {
-            $search = $request->search;
-
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'LIKE', "%{$search}%")
-                  ->orWhere('email', 'LIKE', "%{$search}%");
-            });
+        // Vérifier que l'utilisateur connecté est administrateur
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Accès réservé à l administrateur.');
         }
 
-        // Filtrer par rôle
-        if ($request->filled('role')) {
-            if (in_array($request->role, ['entrepreneur', 'investisseur'])) {
-                $query->where('role', $request->role);
-            }
-        }
-
-        // Filtrer par statut
-        if ($request->filled('status')) {
-            if ($request->status === 'actif') {
-                $query->where('is_active', true);
-            } elseif ($request->status === 'desactive') {
-                $query->where('is_active', false);
-            }
-        }
-
-        $users = $query->latest()->paginate(10)->withQueryString();
-
+        // Statistiques globales
         $totalUsers = User::whereIn('role', [
             'entrepreneur',
             'investisseur'
@@ -60,6 +34,37 @@ class AdminUserController extends Controller
             'investisseur'
         ])->where('is_active', false)->count();
 
+        // Requête des utilisateurs
+        $query = User::whereIn('role', [
+            'entrepreneur',
+            'investisseur'
+        ]);
+
+        // Recherche par nom ou email
+        if ($request->filled('search')) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        // Filtrer par rôle
+        if ($request->filled('role')) {
+            $query->where('role', $request->role);
+        }
+
+        // Filtrer par statut
+        if ($request->status === 'actif') {
+            $query->where('is_active', true);
+        } elseif ($request->status === 'desactive') {
+            $query->where('is_active', false);
+        }
+
+        // Résultats avec pagination
+        $users = $query->latest()->paginate(10)->withQueryString();
+
         return view('admin.users.index', compact(
             'users',
             'totalUsers',
@@ -73,33 +78,28 @@ class AdminUserController extends Controller
      */
     public function toggleStatus(User $user)
     {
-        $this->authorizeAdmin();
-
-        // L'administration ne concerne ici que les entrepreneurs
-        // et les investisseurs.
-        if (!in_array($user->role, ['entrepreneur', 'investisseur'])) {
-            abort(404);
+        // Vérifier le rôle administrateur
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Accès réservé à l administrateur.');
         }
 
+        // Empêcher la modification d'un compte administrateur
+        if ($user->role === 'admin') {
+            return redirect()
+                ->route('admin.users.index')
+                ->with('error', 'Impossible de modifier un compte administrateur.');
+        }
+
+        // Inverser le statut
         $user->is_active = !$user->is_active;
         $user->save();
 
         $message = $user->is_active
-            ? 'Le compte a été réactivé avec succès.'
-            : 'Le compte a été désactivé avec succès.';
+            ? 'Le compte de ' . $user->name . ' a été activé.'
+            : 'Le compte de ' . $user->name . ' a été désactivé.';
 
         return redirect()
             ->route('admin.users.index')
             ->with('success', $message);
-    }
-
-    /**
-     * Vérifier que l'utilisateur connecté est administrateur.
-     */
-    private function authorizeAdmin(): void
-    {
-        if (!Auth::check() || Auth::user()->role !== 'admin') {
-            abort(403, 'Accès réservé à l’administrateur.');
-        }
     }
 }

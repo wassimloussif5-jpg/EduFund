@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -7,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\ProposalController;
+use App\Http\Controllers\InvestmentController;
 
 
 // ========================================
@@ -92,7 +94,6 @@ Route::middleware('auth')->group(function () {
     // GESTION DES PROJETS ENTREPRENEUR
     // ========================================
 
-    // Cette route doit rester avant la route des détails
     Route::resource('projects', ProjectController::class)
         ->except(['show']);
 
@@ -111,5 +112,13 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/projects/{project}/proposals', [ProposalController::class, 'store'])
         ->name('proposals.store');
+
+
+    // ========================================
+    // INVESTISSEUR : EFFECTUER UN INVESTISSEMENT
+    // ========================================
+
+    Route::post('/projects/{project}/investments', [InvestmentController::class, 'store'])
+        ->name('investments.store');
 
 });

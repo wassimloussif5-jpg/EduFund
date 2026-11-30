@@ -1,315 +1,6 @@
-
 @extends('layouts.app')
 
-@section('title', $project->title . ' | EduFund')
-
 @section('content')
-
-<style>
-.project-detail-section {
-    background: #F7F5FA;
-    min-height: 100vh;
-    padding: 45px 20px;
-}
-
-.project-detail-section .container {
-    max-width: 1200px;
-}
-
-.back-link {
-    display: inline-block;
-    color: #7041A6;
-    text-decoration: none;
-    font-weight: 700;
-    margin-bottom: 25px;
-}
-
-.back-link:hover {
-    color: #512B80;
-}
-
-.project-detail-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.9fr);
-    gap: 25px;
-    align-items: start;
-}
-
-.project-detail-main,
-.funding-card,
-.investment-form-card {
-    background: white;
-    border: 1px solid #EEE8F4;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 8px 25px rgba(50, 30, 70, 0.05);
-}
-
-.project-detail-image {
-    height: 260px;
-    background: linear-gradient(135deg, #7041A6, #A17BC9);
-}
-
-.project-detail-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.project-detail-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 35px;
-    font-weight: 800;
-}
-
-.project-detail-content {
-    padding: 30px;
-}
-
-.category-badge-detail {
-    display: inline-block;
-    background: #F1EAF8;
-    color: #7041A6;
-    padding: 8px 14px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.project-detail-content h1 {
-    color: #292235;
-    font-size: 30px;
-    font-weight: 850;
-    margin: 18px 0 12px;
-    overflow-wrap: anywhere;
-}
-
-.project-author {
-    color: #81788D;
-    font-size: 14px;
-}
-
-.project-author strong {
-    color: #7041A6;
-}
-
-.detail-divider {
-    height: 1px;
-    background: #EEE8F4;
-    margin: 25px 0;
-}
-
-.project-detail-content h2,
-.investment-form-card h2 {
-    color: #292235;
-    font-size: 19px;
-    font-weight: 800;
-    margin-bottom: 15px;
-}
-
-.project-full-description {
-    color: #71697D;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-}
-
-.project-information {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.project-information div {
-    background: #FAF8FC;
-    border-radius: 12px;
-    padding: 15px;
-    min-width: 0;
-}
-
-.project-information span {
-    display: block;
-    color: #91889B;
-    font-size: 12px;
-    margin-bottom: 8px;
-}
-
-.project-information strong {
-    color: #7041A6;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.project-detail-sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.funding-card,
-.investment-form-card {
-    padding: 25px;
-}
-
-.funding-card-label {
-    color: #81788D;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.funding-total {
-    color: #7041A6;
-    font-size: 35px;
-    font-weight: 850;
-    margin: 10px 0 20px;
-    overflow-wrap: anywhere;
-}
-
-.funding-total small {
-    font-size: 17px;
-}
-
-.funding-progress-track {
-    height: 10px;
-    background: #EEE8F4;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.funding-progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #7041A6, #A17BC9);
-    border-radius: 20px;
-}
-
-.funding-percentage {
-    color: #7041A6;
-    font-size: 13px;
-    font-weight: 800;
-    margin: 10px 0 22px;
-}
-
-.funding-stat-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    border-top: 1px solid #F0ECF3;
-    padding: 14px 0;
-    font-size: 13px;
-}
-
-.funding-stat-row span {
-    color: #81788D;
-}
-
-.funding-stat-row strong {
-    color: #292235;
-    text-align: right;
-}
-
-.investment-form-card p {
-    color: #81788D;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.form-group {
-    margin-top: 18px;
-}
-
-.form-group label {
-    display: block;
-    color: #393044;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    border: 1px solid #E7E0ED;
-    border-radius: 10px;
-    padding: 12px;
-    font-size: 14px;
-    outline: none;
-    background: #FFFEFF;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    border-color: #7041A6;
-    box-shadow: 0 0 0 3px rgba(112, 65, 166, 0.10);
-}
-
-.form-error {
-    display: block;
-    color: #DC3545;
-    font-size: 12px;
-    margin-top: 6px;
-}
-
-.investment-submit-btn {
-    display: block;
-    width: 100%;
-    margin-top: 20px;
-    padding: 13px 16px;
-    border: none;
-    border-radius: 10px;
-    background: #7041A6;
-    color: white;
-    text-align: center;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.investment-submit-btn:hover {
-    background: #512B80;
-    color: white;
-}
-
-.investment-note {
-    margin-top: 15px;
-    margin-bottom: 0;
-    font-size: 11px !important;
-    text-align: center;
-}
-
-@media (max-width: 850px) {
-    .project-detail-layout {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 550px) {
-    .project-detail-section {
-        padding: 25px 12px;
-    }
-
-    .project-detail-content {
-        padding: 20px;
-    }
-
-    .project-detail-content h1 {
-        font-size: 24px;
-    }
-
-    .project-information {
-        grid-template-columns: 1fr;
-    }
-
-    .funding-card,
-    .investment-form-card {
-        padding: 20px;
-    }
-}
-</style>
 
 @php
     $goal = (float) $project->funding_goal;
@@ -318,9 +9,244 @@
     $progress = $goal > 0 ? min(100, ($raised / $goal) * 100) : 0;
 @endphp
 
-<section class="project-detail-section">
-    <div class="container">
+<style>
+    .project-page {
+        background: #faf8fc;
+        min-height: 100vh;
+        padding: 45px 20px;
+        color: #30283a;
+    }
 
+    .project-container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .back-link {
+        display: inline-block;
+        color: #8060a8;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    .back-link:hover {
+        color: #604080;
+    }
+
+    .project-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 8px 30px rgba(70, 40, 90, .07);
+        border: 1px solid #eee7f4;
+    }
+
+    .project-category {
+        display: inline-block;
+        background: #f1e9f8;
+        color: #79549c;
+        padding: 7px 15px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .project-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: #39264b;
+        margin-bottom: 12px;
+    }
+
+    .project-description {
+        color: #716879;
+        line-height: 1.8;
+        font-size: 15px;
+        white-space: pre-line;
+    }
+
+    .project-owner {
+        color: #887e91;
+        font-size: 14px;
+        margin-top: 20px;
+    }
+
+    .funding-section {
+        margin-top: 30px;
+        padding: 25px;
+        background: #faf7fd;
+        border: 1px solid #eee5f5;
+        border-radius: 16px;
+    }
+
+    .funding-title {
+        color: #39264b;
+        font-size: 20px;
+        font-weight: 750;
+        margin-bottom: 20px;
+    }
+
+    .funding-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .funding-stat {
+        background: white;
+        padding: 17px;
+        border-radius: 12px;
+        border: 1px solid #eee7f4;
+    }
+
+    .funding-stat span {
+        display: block;
+        color: #887e91;
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .funding-stat strong {
+        color: #634181;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .progress-track {
+        height: 13px;
+        background: #e9e1ef;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #9671b7, #67418b);
+        border-radius: 20px;
+        transition: width .4s ease;
+    }
+
+    .progress-label {
+        display: flex;
+        justify-content: space-between;
+        color: #766a80;
+        font-size: 13px;
+        margin-top: 10px;
+    }
+
+    .investment-form-card {
+        margin-top: 30px;
+        padding: 28px;
+        background: white;
+        border: 1px solid #e9dff1;
+        border-radius: 16px;
+    }
+
+    .investment-form-card h2 {
+        font-size: 22px;
+        color: #39264b;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .investment-form-card p {
+        color: #80768a;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-top: 22px;
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 700;
+        color: #493458;
+        margin-bottom: 9px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #ded3e8;
+        border-radius: 10px;
+        outline: none;
+        font-size: 15px;
+    }
+
+    .form-group input:focus {
+        border-color: #9871b8;
+        box-shadow: 0 0 0 3px rgba(152, 113, 184, .12);
+    }
+
+    .form-error {
+        display: block;
+        color: #c0392b;
+        font-size: 13px;
+        margin-top: 7px;
+    }
+
+    .investment-submit-btn {
+        display: inline-block;
+        background: #79549c;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 13px 24px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .investment-submit-btn:hover {
+        background: #604080;
+        color: white;
+    }
+
+    .investment-note {
+        margin-top: 15px;
+        font-size: 12px !important;
+        color: #958a9e !important;
+    }
+
+    .alert {
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 700px) {
+        .project-card {
+            padding: 22px;
+        }
+
+        .project-title {
+            font-size: 25px;
+        }
+
+        .funding-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .project-page {
+            padding: 25px 12px;
+        }
+    }
+</style>
+
+<div class="project-page">
+    <div class="project-container">
+
+        <a href="{{ route('projects.explore') }}" class="back-link">
+            ← Retour aux projets
+        </a>
+
+        {{-- Messages de confirmation et d'erreur --}}
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 {{ session('success') }}
@@ -328,208 +254,189 @@
             </div>
         @endif
 
-        <a href="{{ route('projects.explore') }}" class="back-link">
-            ← Retour aux projets
-        </a>
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
 
-        <div class="project-detail-layout">
+        @if($errors->any())
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-            <div class="project-detail-main">
+        <div class="project-card">
 
-                <div class="project-detail-image">
-                    @if($project->image)
-                        <img
-                            src="{{ asset('storage/' . $project->image) }}"
-                            alt="{{ $project->title }}"
-                        >
-                    @else
-                        <div class="project-detail-placeholder">
-                            <span>EduFund</span>
-                        </div>
-                    @endif
-                </div>
+            {{-- Informations du projet --}}
+            <span class="project-category">
+                {{ $project->category }}
+            </span>
 
-                <div class="project-detail-content">
+            <h1 class="project-title">
+                {{ $project->title }}
+            </h1>
 
-                    <span class="category-badge-detail">
-                        {{ $project->category }}
-                    </span>
-
-                    <h1>{{ $project->title }}</h1>
-
-                    <div class="project-author">
-                        Projet proposé par
-                        <strong>{{ $project->user->name ?? 'Entrepreneur' }}</strong>
-                    </div>
-
-                    <div class="detail-divider"></div>
-
-                    <h2>À propos du projet</h2>
-
-                    <div class="project-full-description">
-                        {!! nl2br(e($project->description)) !!}
-                    </div>
-
-                    <div class="detail-divider"></div>
-
-                    <h2>Informations du projet</h2>
-
-                    <div class="project-information">
-
-                        <div>
-                            <span>Catégorie</span>
-                            <strong>{{ $project->category }}</strong>
-                        </div>
-
-                        <div>
-                            <span>Date de publication</span>
-                            <strong>{{ $project->created_at->format('d/m/Y') }}</strong>
-                        </div>
-
-                        <div>
-                            <span>Statut</span>
-                            <strong>
-                                {{ $project->status === 'approuve' ? 'Approuvé' : $project->status }}
-                            </strong>
-                        </div>
-
-                    </div>
-                </div>
+            <div class="project-description">
+                {{ $project->description }}
             </div>
 
-            <aside class="project-detail-sidebar">
+            <div class="project-owner">
+                Projet publié par :
+                <strong>{{ $project->user->name ?? 'Entrepreneur' }}</strong>
+            </div>
 
-                <div class="funding-card">
+            {{-- Informations de financement --}}
+            <div class="funding-section">
 
-                    <span class="funding-card-label">
-                        Financement collecté
-                    </span>
+                <h2 class="funding-title">
+                    État du financement
+                </h2>
 
-                    <div class="funding-total">
-                        {{ number_format($raised, 2, ',', ' ') }}
-                        <small>DT</small>
+                <div class="funding-stats">
+
+                    <div class="funding-stat">
+                        <span>Montant collecté</span>
+                        <strong>
+                            {{ number_format($raised, 2, ',', ' ') }} DT
+                        </strong>
                     </div>
 
-                    <div class="funding-progress-track">
-                        <div
-                            class="funding-progress-fill"
-                            style="width: {{ $progress }}%">
-                        </div>
+                    <div class="funding-stat">
+                        <span>Objectif de financement</span>
+                        <strong>
+                            {{ number_format($goal, 2, ',', ' ') }} DT
+                        </strong>
                     </div>
 
-                    <div class="funding-percentage">
-                        {{ number_format($progress, 1, ',', ' ') }} % financé
-                    </div>
-
-                    <div class="funding-stat-row">
-                        <span>Objectif</span>
-                        <strong>{{ number_format($goal, 2, ',', ' ') }} DT</strong>
-                    </div>
-
-                    <div class="funding-stat-row">
+                    <div class="funding-stat">
                         <span>Montant restant</span>
-                        <strong>{{ number_format($remaining, 2, ',', ' ') }} DT</strong>
+                        <strong>
+                            {{ number_format($remaining, 2, ',', ' ') }} DT
+                        </strong>
                     </div>
 
                 </div>
 
-                @auth
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="width: {{ $progress }}%;">
+                    </div>
+                </div>
 
-                    @if(auth()->user()->role === 'investisseur' && auth()->id() !== $project->user_id && $remaining > 0)
+                <div class="progress-label">
+                    <span>Progression du financement</span>
+                    <strong>{{ number_format($progress, 1) }} %</strong>
+                </div>
 
-                        <div class="investment-form-card">
+            </div>
 
-                            <h2>Investir dans ce projet</h2>
+            {{-- Formulaire d'investissement --}}
+            @auth
 
-                            <p>
-                                Envoyez une proposition à l'entrepreneur.
-                                Votre proposition sera examinée avant validation.
-                            </p>
-
-                            <form action="{{ route('proposals.store', $project) }}" method="POST">
-                                @csrf
-
-                                <div class="form-group">
-                                    <label for="amount">Montant proposé (DT)</label>
-
-                                    <input
-                                        type="number"
-                                        id="amount"
-                                        name="amount"
-                                        min="1"
-                                        max="{{ $remaining }}"
-                                        step="0.01"
-                                        value="{{ old('amount') }}"
-                                        placeholder="Exemple : 500"
-                                        required
-                                    >
-
-                                    @error('amount')
-                                        <span class="form-error">{{ $message }}</span>
-                                    @enderror
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="message">Message à l'entrepreneur</label>
-
-                                    <textarea
-                                        id="message"
-                                        name="message"
-                                        rows="4"
-                                        placeholder="Présentez votre proposition..."
-                                    >{{ old('message') }}</textarea>
-
-                                    @error('message')
-                                        <span class="form-error">{{ $message }}</span>
-                                    @enderror
-                                </div>
-
-                                <button type="submit" class="investment-submit-btn">
-                                    Envoyer ma proposition
-                                </button>
-                            </form>
-
-                            <p class="investment-note">
-                                Cette proposition est une simulation.
-                                Aucun paiement réel ne sera effectué.
-                            </p>
-
-                        </div>
-
-                    @elseif(auth()->user()->role === 'investisseur' && auth()->id() === $project->user_id)
-
-                        <div class="investment-form-card">
-                            <p>Vous ne pouvez pas investir dans votre propre projet.</p>
-                        </div>
-
-                    @elseif(auth()->user()->role === 'investisseur' && $remaining <= 0)
-
-                        <div class="investment-form-card">
-                            <p>Ce projet a atteint son objectif de financement.</p>
-                        </div>
-
-                    @endif
-
-                @else
+                @if(auth()->user()->role === 'investisseur'
+                    && (int) auth()->id() !== (int) $project->user_id
+                    && $remaining > 0)
 
                     <div class="investment-form-card">
-                        <h2>Intéressé par ce projet ?</h2>
+
+                        <h2>Investir dans ce projet</h2>
 
                         <p>
-                            Connectez-vous en tant qu'investisseur
-                            pour envoyer une proposition.
+                            Participez au financement de ce projet.
+                            Votre investissement sera ajouté directement
+                            au montant collecté.
                         </p>
 
-                        <a href="{{ route('login') }}" class="investment-submit-btn">
-                            Se connecter
-                        </a>
+                        <form action="{{ route('investments.store', $project) }}"
+                              method="POST">
+
+                            @csrf
+
+                            <div class="form-group">
+                                <label for="amount">
+                                    Montant à investir (DT)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="amount"
+                                    name="amount"
+                                    min="0.01"
+                                    max="{{ number_format($remaining, 2, '.', '') }}"
+                                    step="0.01"
+                                    value="{{ old('amount') }}"
+                                    placeholder="Exemple : 500"
+                                    required
+                                >
+
+                                @error('amount')
+                                    <span class="form-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <button type="submit" class="investment-submit-btn">
+                                Confirmer mon investissement
+                            </button>
+
+                        </form>
+
+                        <p class="investment-note">
+                            Le montant sera ajouté automatiquement au financement
+                            du projet. Cette fonctionnalité enregistre
+                            l'investissement dans la plateforme ; aucun paiement
+                            bancaire réel n'est effectué.
+                        </p>
+
                     </div>
 
-                @endauth
+                @elseif(auth()->user()->role === 'investisseur'
+                    && (int) auth()->id() === (int) $project->user_id)
 
-            </aside>
+                    <div class="investment-form-card">
+                        <p>
+                            Vous ne pouvez pas investir dans votre propre projet.
+                        </p>
+                    </div>
+
+                @elseif(auth()->user()->role === 'investisseur'
+                    && $remaining <= 0)
+
+                    <div class="investment-form-card">
+                        <h2>Objectif atteint !</h2>
+                        <p>
+                            Ce projet a atteint son objectif de financement.
+                            Merci pour votre intérêt.
+                        </p>
+                    </div>
+
+                @endif
+
+            @else
+
+                <div class="investment-form-card">
+                    <h2>Intéressé par ce projet ?</h2>
+
+                    <p>
+                        Connectez-vous en tant qu'investisseur pour participer
+                        au financement de ce projet.
+                    </p>
+
+                    <a href="{{ route('login') }}"
+                       class="investment-submit-btn">
+                        Se connecter
+                    </a>
+                </div>
+
+            @endauth
+
         </div>
     </div>
-</section>
+</div>
 
 @endsection
